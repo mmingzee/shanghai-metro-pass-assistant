@@ -1,0 +1,16 @@
+{
+  "name": "shanghai-metro-pass-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/preview.mjs"
+  },
+  "description": "上海地铁票价查询与计次票支付选择助手，支持手机桌面轻应用。",
+  "engines": {
+    "node": ">=24"
+  }
+}

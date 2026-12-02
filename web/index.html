@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173e36">
+  <meta name="description" content="上海地铁计次票与实付选择助手：比较当前票价、九折优惠和次卡均价，保存常用路线，考虑剩余次数。">
+  <title>这趟怎么付 · 上海地铁次卡助手</title>
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="这趟怎么付">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=3">
+</head>
+<body>
+  <header class="topbar"><div class="wrap top-inner">
+    <a class="brand" href="#main" aria-label="这趟怎么付首页"><span class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 10h14M9 6h6M8 21l2-3m6 3-2-3"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></span><span>这趟怎么付<span class="brand-sub">上海地铁 · 次卡助手</span></span></a>
+    <div class="header-actions"><button id="install-app" type="button" class="install-button">添加到桌面</button><a class="official top-link" href="https://metroplatform.tenchii.com/web/fare-query/h5/index" target="_blank" rel="noopener noreferrer">官方票价查询</a></div>
+  </div></header>
+  <main id="main" class="wrap">
+    <section class="intro"><div><span class="eyebrow">每一趟，都心里有数</span><h1>选好两站，<br class="mobile-break">就知道怎么付。</h1><p>先选你买的次卡，再选出发站和到达站，自动查票价、作比较。</p></div><div class="intro-stamp"><span>当前票制</span><strong>2026.12.01</strong><span>上海普通地铁</span></div></section>
+    <div class="workspace">
+      <div class="main-column">
+        <section class="panel journey-panel" aria-labelledby="journey-heading">
+          <div class="panel-head"><h2 id="journey-heading">这次去哪里</h2><span class="tag live-tag">自动查询票价</span></div>
+          <div class="station-row"><label>出发站<input id="from" aria-label="出发站" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" list="known-stations" placeholder="例如：人民广场" maxlength="40"></label><button id="swap" class="swap" aria-label="互换起点与终点" type="button">互换</button><label>到达站<input id="to" aria-label="到达站" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" list="known-stations" placeholder="例如：陆家嘴" maxlength="40"></label></div>
+          <datalist id="known-stations"></datalist>
+          <div class="route-status" id="route-status" aria-live="polite">正在载入车站列表…</div>
+          <button id="lookup-fare" class="primary-btn" type="button">查票价并比较</button>
+          <div id="quote-source" class="quote-source" hidden><span id="quote-route"></span><a id="quote-link" target="_blank" rel="noopener noreferrer">查看票价来源</a><span id="quote-time"></span></div>
+          <div class="fare-label"><label for="fare">普通单程票价</label><span>单位：元</span></div>
+          <div class="fare-entry"><span class="currency">¥</span><input id="fare" type="number" inputmode="decimal" min="0" max="999" step="0.01" placeholder="选两站后自动显示" aria-label="普通单程票价，元" readonly><button id="manual-toggle" type="button" class="text-btn">手动试算</button></div>
+          <div id="manual-tools" hidden><div class="price-chips" aria-label="常用票价"><button data-price="3">3元</button><button data-price="4">4元</button><button data-price="5">5元</button><button data-price="6">6元</button><button data-price="7">7元</button><button data-price="8">8元</button><button data-price="9">9元</button><button data-price="10">10元</button></div><button id="clear-fare" type="button" class="text-btn">清空手动金额</button></div>
+          <fieldset class="discounts"><legend>这趟按什么价格实付</legend><div class="mode-options"><label><input type="radio" name="mode" value="standard" checked><span>原价</span></label><label><input type="radio" name="mode" value="discount"><span>已享九折</span></label><label><input type="radio" name="mode" value="custom"><span>填写实付价</span></label></div><p id="mode-note" class="hint">按普通单程票价比较。</p><label id="custom-wrap" class="custom-wrap" hidden>本次优惠后的实际付费金额<input id="custom-fare" type="number" inputmode="decimal" min="0" max="999" step="0.01" placeholder="例如：4.50"></label></fieldset>
+          <div class="scope-save"><label for="scope" class="sr-only">行程适用范围</label><select id="scope"><option value="metro">普通地铁 · 次卡适用</option><option value="mixed">含市域线、磁浮等 · 需拆分</option></select><button id="save-route" class="secondary-btn" type="button">保存这段票价</button></div>
+          <p class="source-note" id="source-note">票价来自 <a href="https://www.metroman.cn/planner/shanghai" target="_blank" rel="noopener noreferrer">MetroMan 公开查询</a>，按普通地铁连续计费方案比较。同一站对短暂缓存；查询失败不会用旧记录自动推荐。实际扣款以运营方为准。</p>
+        </section>
+
+        <section id="result" class="result-card is-empty" aria-live="polite" aria-atomic="true">
+          <div class="result-label" id="result-label">支付建议</div><h2 id="result-title">选一个票价，看看这趟怎么付</h2><p id="result-reason">输入普通票价，或直接填写优惠后的实付金额。</p>
+          <div class="comparison" id="comparison" hidden><div><span>本次实付</span><strong id="payable-value">—</strong></div><div class="comparison-divider"></div><div><span>次卡用满均价</span><strong id="average-value">—</strong></div></div>
+          <p id="difference" class="difference" hidden></p><p id="result-footnote" class="result-footnote">建议会随着票价和套餐实时更新。</p>
+        </section>
+
+        <section class="panel routes-panel" aria-labelledby="routes-heading"><div class="panel-head"><h2 id="routes-heading">常用路线</h2><span class="tag" id="route-count">0 条</span></div><div id="routes-list" class="routes-list"><p class="empty-routes">收藏上下班或常去的路线。下次点一下，重新查价并比较。</p></div></section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel pass-panel" id="pass-panel" aria-labelledby="pass-heading"><div class="pass-compact" id="pass-compact" hidden><div><span class="compact-caption">我的次卡</span><strong id="selected-plan-name"></strong><span id="selected-plan-unit"></span></div><button id="change-plan" type="button" class="secondary-btn">修改</button></div><div class="pass-expanded"><div class="panel-head"><h2 id="pass-heading">你买的是哪种次卡</h2><span class="tag" id="plan-tag">必选</span></div><p class="hint plan-hint" id="plan-hint">请选择实际购买的套餐，确认后自动计算次卡单价。</p><div class="plan-grid" id="plan-grid"></div><div class="pass-summary"><span>全部用完时，每次</span><strong>¥ <span id="plan-average">—</span></strong><p id="plan-threshold">选好次卡后，再显示这趟适用的比较门槛。</p></div><p class="hint">均价 = 套餐价格 ÷ 总次数；实际用不完，均价会升高。</p></div></section>
+
+        <section class="panel planning-panel"><details id="planning-details"><summary><span>余次与后续行程</span><span class="tag">可选</span></summary><p class="hint detail-intro">次数紧张时留给更贵的行程；预计用不完时，短途也可以用卡。</p><div class="two-fields"><label>当前剩余次数<input id="remaining" type="number" inputmode="numeric" min="0" max="90" step="1" placeholder="未填写"></label><label>官方显示到期日<input id="expiry" type="date"></label></div><p id="validity-note" class="hint">余次由你维护，以购票 App 为准。更换套餐不会重置余次。</p><div class="record-row"><button id="used-pass" class="secondary-btn" type="button">我已使用 1 次</button><button id="undo-pass" class="text-btn" type="button" hidden>撤销扣次</button></div><label class="check-line"><input id="use-forecast" type="checkbox"><span>结合剩余行程调整建议</span></label><div id="forecast-settings" hidden><p class="hint">填到期前、当前这趟之后的行程。金额填优惠后的实付价。</p><div id="future-rows"></div><button id="add-future" class="text-btn add-future" type="button">添加一种行程</button><label class="check-line complete-check"><input id="complete-forecast" type="checkbox"><span>我已填完预计全部行程（没有也算）</span></label><p id="forecast-status" class="hint"></p><p class="fine-print">按所填计划比较，不包含退票、续卡和未来满额优惠变化。计划改变时请更新。</p></div></details></section>
+
+        <section class="panel quick-rule"><h2>记住这个小例外</h2><p>45 次卡的均价是 <strong>4.67 元</strong>。5 元行程若已享九折，只付 <strong>4.50 元</strong>，按均价应选实付。</p><div class="rule-divider"></div><p>如果次卡快到期、还有用不掉的次数，3 元短途也值得刷次卡。</p></section>
+      </aside>
+    </div>
+    <section class="notes"><details><summary>票制依据与使用说明</summary><div class="notes-body"><p>套餐：35 次 190 元、45 次 210 元、60 次 270 元、90 次 390 元。适用范围不含磁浮线、金山铁路、市域机场线及之后开通的市域线。</p><p>同一支付渠道在一个自然月内轨道交通消费累计满 90 元后，后续票价九折。计次票与满额优惠、公交换乘优惠不同享。“已享九折”仅用于本次确实能打折的行程，不能因为本次跨过 90 元就提前打折。</p><p>默认建议按套餐全部用完的均价比较，前提是不会挤占更贵的后续行程。开启行程计划后，依据你手动填写的余次与未来行程分配权益，不保证未知行程下的整月最优。</p><p>请填写购票 App 显示的到期日，具体有效时段以官方规则为准。进站前自行选择对应乘车票种，进出站保持一致。本工具不会读取乘车账户或改变实际扣款。</p><p>套餐与收藏路线保存在当前浏览器，不与购票 App 同步。自动票价取自 MetroMan 的公开路线结果，属于第三方查询；同一站对缓存最多 10 分钟。查询失败时不使用收藏中的旧金额自动推荐。深夜没有当下行程时，会尝试同日中午运营时段，仅用于票价比较。</p><div class="source-links"><a href="https://cmp.whlyj.sh.gov.cn/CMP/news_view.ac?id=cfc0e0dc94c54753b93fccb733bccc5a" target="_blank" rel="noopener noreferrer">上海官方票制及优惠公告</a><a href="https://fgw.sh.gov.cn/fgw_jjjctk/20261123/f57b63885c514c829ee269ed589ab2b9.html" target="_blank" rel="noopener noreferrer">发改委票价机制文件</a></div></div></details></section>
+    <footer><span>这趟怎么付 · 给每次出行一个明白的选择</span><span>政策核实于 2026.12.01</span></footer>
+  </main>
+  <button id="mobile-result" class="mobile-result" type="button" hidden aria-label="查看本次支付建议"><span><strong id="mobile-result-title"></strong><span id="mobile-result-values"></span></span><span class="mobile-result-detail">详情</span></button>
+  <dialog id="install-help" class="install-dialog" aria-labelledby="install-title"><div class="install-heading"><h2 id="install-title">把助手放到手机桌面</h2><button id="close-install-help" class="text-btn" type="button" aria-label="关闭安装说明">关闭</button></div><p id="install-status" class="install-status">添加后，点桌面图标就能打开助手。</p><button id="native-install" class="primary-btn" type="button" hidden>安装到这台设备</button><section><h3>Android 手机</h3><p>在 Chrome 等浏览器里打开助手并登录，打开浏览器菜单，选择“安装应用”或“添加到主屏幕”。部分版本会先显示“安装并创建快捷方式”。</p></section><section><h3>iPhone</h3><p>用 Safari 打开助手并登录，点击“共享”，选择“添加到主屏幕”。如果显示“作为网页 App 打开”，保持开启，再点“添加”。</p></section><p class="install-note">票价查询需要联网。手机首次打开时请确认次卡；收藏和设置保存在当前设备的浏览器中。若浏览器只提供网页快捷方式，也可以用它快速打开。</p></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="./app.mjs?v=3"></script>
+</body>
+</html>

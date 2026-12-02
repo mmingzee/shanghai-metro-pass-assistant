@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.openai/
+.wrangler/
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+*.tar.gz
+*.jks
+*.keystore
+.DS_Store
+.cache/
+__pycache__/
